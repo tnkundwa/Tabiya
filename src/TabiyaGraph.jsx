@@ -72,7 +72,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
     let failed = []
     groupsToView.map(a => passed = [...passed, ...nodes.filter(b => b.startsWith(a))] )
     graph.forEachNode(node => { graph.setNodeAttribute(node, 'hidden', !passed.includes(node))})
-    console.log(passed)
+    // console.log(passed)
   }
     eventRegistry({
         clickNode: ({node}) => {
