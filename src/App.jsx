@@ -5,6 +5,7 @@ import occupations from "./dataset/occupations.json"
 import occupationSkills from "./dataset/occupation_to_skill_relations.json"
 import Skills from "./dataset/skills.json"
 import skillToSkill from "./dataset/skill_to_skill_relations.json"
+import Search from "./search.jsx"
 
 function App (){
   const [showModal, setShowModal] = useState(false)
@@ -74,6 +75,7 @@ function App (){
         onGoBack={handleGoBack}
         onOccupationClick={handleOccupationClick}
       />
+      <Search />
       <TabiaGraph onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
     </div>
   )

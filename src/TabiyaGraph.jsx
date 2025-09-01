@@ -1,5 +1,5 @@
 import Graph from "graphology";
-import { SigmaContainer, useLoadGraph, useRegisterEvents, useSigma } from "@react-sigma/core";
+import { SigmaContainer, useLoadGraph, useRegisterEvents, useSigma, useCamera } from "@react-sigma/core";
 import "@react-sigma/core/lib/style.css";
 import { useEffect } from "react";
 import { circlepack, circular, random } from "graphology-layout";
@@ -8,11 +8,15 @@ import occupations from "./dataset/occupations.json"
 import Skills from "./dataset/skills.json"
 import skillToSkill from "./dataset/skill_to_skill_relations.json"
 import occupationSkills from "./dataset/occupation_to_skill_relations.json"
+import { useSearchStore } from "./store.jsx";
 
 export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
+  const sigma = useSigma()
+  const sigmaCam = sigma.getCamera()
+  const camera = useCamera()
   const loadGraph = useLoadGraph();
   const eventRegistry = useRegisterEvents()
-  const sigma = useSigma()
+  const {query, groupsToView} = useSearchStore();
   useEffect(() => {
     const graph = new Graph();
     for(let item of occupationGroups){
@@ -44,9 +48,48 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         }
     }
     
+  //Search
+  if(query){
+    console.log(query);
+    
+    camera.gotoNode(query, { duration: 1000 });
+        graph.setNodeAttribute(query, "color", "red")
+        setTimeout(() => {
+          camera.zoomIn({duration: 500})
+        }, 900);
+        if(query.length > 2)
+        setTimeout(() => {
+          camera.zoomIn({duration: 500})
+        }, 900);
+        setTimeout(() => {
+          camera.zoomIn({duration: 500})
+        }, 1700);
+  }
+  console.log(groupsToView)
+  if(groupsToView.length >0){
+    let nodes = graph.nodes()
+    let passed = []
+    let failed = []
+    groupsToView.map(a => passed.push(nodes.filter(b => b.startsWith(a) )) )
+    console.log(passed)
+  }
     eventRegistry({
         clickNode: ({node}) => {
-            const liveGraph = sigma.getGraph()
+        const liveGraph = sigma.getGraph()
+
+        camera.gotoNode(node, { duration: 1000 });
+        setTimeout(() => {
+            camera.zoomIn({duration: 500})
+        }, 900);
+
+        const unConnected = [...liveGraph.nodes()].filter(nod => !nod.startsWith(node))
+        unConnected.forEach(nod => liveGraph.setNodeAttribute(nod, "hidden", true))
+
+        const connected = [...liveGraph.nodes()].filter(nod => nod.startsWith(node))
+        connected.forEach(nod => liveGraph.edges(nod).forEach(edge => liveGraph.setEdgeAttribute(edge,  "size", 10) ))
+
+      
+            liveGraph.setNodeAttribute(node, "color", "black")
             if(node.includes('.') || node.includes('_')){
                 const clickedOccupationId = liveGraph.getNodeAttribute(node, 'id')
                 const clickedOccupationName = liveGraph.getNodeAttribute(node, 'label')
@@ -65,7 +108,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
                     essentialSkills.push(skill.PREFERREDLABEL)
                    }
                 }
-                console.log( essentialSkills.length, optionalSkills.length, node,skillsRequired.map(val => val.PREFERREDLABEL))
+                // console.log( essentialSkills.length, optionalSkills.length, node,skillsRequired.map(val => val.PREFERREDLABEL))
                 // console.log(essentialSkills, optionalSkills);
                 if (onShowOccupation) {
                   onShowOccupation(clickedOccupationName, clickedOccupationId, essentialSkills, optionalSkills)
@@ -82,7 +125,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         graph.setNodeAttribute(node, "y", positions[node].y);
     });
     loadGraph(graph);
-  }, [loadGraph, onShowOccupation, onCloseOccupation]);
+  }, [loadGraph, onShowOccupation, onCloseOccupation, query, groupsToView]);
   
   return null;
 };
