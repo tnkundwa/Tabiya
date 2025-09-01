@@ -50,7 +50,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
     
   //Search
   if(query){
-    console.log(query);
+    // console.log(query);
     
     camera.gotoNode(query, { duration: 1000 });
         graph.setNodeAttribute(query, "color", "red")
@@ -65,12 +65,13 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
           camera.zoomIn({duration: 500})
         }, 1700);
   }
-  console.log(groupsToView)
+//   console.log(groupsToView)
   if(groupsToView.length >0){
     let nodes = graph.nodes()
     let passed = []
     let failed = []
-    groupsToView.map(a => passed.push(nodes.filter(b => b.startsWith(a) )) )
+    groupsToView.map(a => passed = [...passed, ...nodes.filter(b => b.startsWith(a))] )
+    graph.forEachNode(node => { graph.setNodeAttribute(node, 'hidden', !passed.includes(node))})
     console.log(passed)
   }
     eventRegistry({
