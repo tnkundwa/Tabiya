@@ -43,7 +43,7 @@ function Search (){
                 <input list="search-list" className="border-none w-60 bg-white" onChange={inputChange} placeholder="Search here" value={input} />
                 <datalist id="search-list" className="border-3 border-white">
                     {
-                        [...occupationalGroups].map(a =><option key={a.ID} value={a.OCCUPATIONTYPE?`${a.PREFERREDLABEL} ${a.CODE}`:`${a.PREFERREDLABEL} ${a.CODE}` }/>)
+                        [...occupationalGroups, ...occupations].map(a =><option key={a.ID} value={a.OCCUPATIONTYPE?`${a.PREFERREDLABEL} ${a.CODE}`:`${a.PREFERREDLABEL} ${a.CODE}` }/>)
                     }
                 </datalist>
                 <button type="submit" onClick={searchClick} className="w-20 h-10 rounded-2xl bg-blue-400">Search</button>

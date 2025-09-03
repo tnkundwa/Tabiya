@@ -1,5 +1,5 @@
 import Graph from "graphology";
-import { SigmaContainer, useLoadGraph, useRegisterEvents, useSigma, useCamera } from "@react-sigma/core";
+import { SigmaContainer, useLoadGraph, useRegisterEvents, useSigma, useCamera, ControlsContainer } from "@react-sigma/core";
 import "@react-sigma/core/lib/style.css";
 import { useEffect } from "react";
 import { circlepack, circular, random } from "graphology-layout";
@@ -9,6 +9,7 @@ import Skills from "./dataset/skills.json"
 import skillToSkill from "./dataset/skill_to_skill_relations.json"
 import occupationSkills from "./dataset/occupation_to_skill_relations.json"
 import { useSearchStore } from "./store.jsx";
+import { MiniMap } from "@react-sigma/minimap";
 
 export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
   const sigma = useSigma()
@@ -87,29 +88,19 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         unConnected.forEach(nod => liveGraph.setNodeAttribute(nod, "hidden", true))
 
         const connected = [...liveGraph.nodes()].filter(nod => nod.startsWith(node))
-        connected.forEach(nod => liveGraph.edges(nod).forEach(edge => liveGraph.setEdgeAttribute(edge,  "size", 10) ))
+        // connected.forEach(nod => liveGraph.edges(nod).forEach(edge => liveGraph.setEdgeAttribute(edge,  "size", 10) ))
 
       
             liveGraph.setNodeAttribute(node, "color", "black")
             if(node.includes('.') || node.includes('_')){
                 const clickedOccupationId = liveGraph.getNodeAttribute(node, 'id')
                 const clickedOccupationName = liveGraph.getNodeAttribute(node, 'label')
-                const SKILLID = occupationSkills.filter(val => val.OCCUPATIONID === clickedOccupationId).map(val => val.SKILLID)
-                const skillsRequired = Skills.filter(val => SKILLID.includes(val.ID))
-                // const essentialSkills = skillsRequired.map(skill => skill.PREFERREDLABEL)
-                const essentialSkills = []
-                const optionalSkills = []
-                for(let skill of skillsRequired){
-                   const rel = skillToSkill.filter(val => val.REQUIREDID === skill.ID)
-                   if(rel.length) {
-                    for(let val of rel){
-                        val.RELATIONTYPE === 'optional' ? optionalSkills.push(skill.PREFERREDLABEL) : essentialSkills.push(skill.PREFERREDLABEL)
-                    }
-                   } else {
-                    essentialSkills.push(skill.PREFERREDLABEL)
-                   }
-                }
-                // console.log( essentialSkills.length, optionalSkills.length, node,skillsRequired.map(val => val.PREFERREDLABEL))
+                const SKILLID = occupationSkills.filter(val => val.OCCUPATIONID === clickedOccupationId).map(val => [val.SKILLID, val.RELATIONTYPE])
+                const skillsRequired = Skills.filter(val => SKILLID.map(el => el[0]).includes(val.ID))
+                const essentialSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type !== 'optional')).map(val => val.PREFERREDLABEL)
+                const optionalSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type === 'optional')).map(val => val.PREFERREDLABEL)
+                
+                console.log( node,skillsRequired, essentialSkills.length, optionalSkills.length)
                 // console.log(essentialSkills, optionalSkills);
                 if (onShowOccupation) {
                   onShowOccupation(clickedOccupationName, clickedOccupationId, essentialSkills, optionalSkills)
@@ -133,8 +124,11 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
 
 export const TabiaGraph = ({ onShowOccupation, onCloseOccupation }) => {
   return (
-    <SigmaContainer>
+    <SigmaContainer settings={{renderLabels: false}}>
       <GraphComponent onShowOccupation={onShowOccupation} onCloseOccupation={onCloseOccupation} />
+      <ControlsContainer position="bottom-right">
+        <MiniMap width="100px" height="100px"/>
+      </ControlsContainer>
     </SigmaContainer>
   );
 };
