@@ -3,6 +3,8 @@ import { SigmaContainer, useLoadGraph, useRegisterEvents, useSigma, useCamera, C
 import "@react-sigma/core/lib/style.css";
 import { useEffect } from "react";
 import { circlepack, circular, random } from "graphology-layout";
+import forceAtlas2 from "graphology-layout-forceatlas2"
+import noverlap from "graphology-layout-noverlap";
 import occupationGroups from "./dataset/occupation_groups.json"
 import occupations from "./dataset/occupations.json"
 import Skills from "./dataset/skills.json"
@@ -29,23 +31,19 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         graph.addNode(item.CODE, {
           label: item.PREFERREDLABEL,
           code: item.CODE, id: item.ID,
-          color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${1 - item.CODE.length/10})` : `rgba(44, 33, 146,${1 - item.CODE.length/10})`,
+          // color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${1 - item.CODE.length/10})` : `rgba(44, 33, 146,${1 - item.CODE.length/10})`,
+          color: originalColor,
           size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1),
           originalColor,
         })
-        if(item.CODE.length === 1){
-          graph.setNodeAttribute(item.CODE, 'color', originalColor)
-        } else if(item.CODE.length === 2 && item.CODE[0] === 'I'){
-          graph.setNodeAttribute(item.CODE, 'color', originalColor)
-        }
     }
     for(let item of occupations){
         graph.addNode(item.CODE, {
           label: item.PREFERREDLABEL,
           code: item.CODE, id: item.ID,
-          color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${item.CODE.length/10})` : `rgba(44, 33, 146,${item.CODE.length/10})`,
+          // color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${item.CODE.length/10})` : `rgba(44, 33, 146,${item.CODE.length/10})`,
           size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1),
-          originalColor: item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')}, ${item.CODE.length/10})` : `rgba(${darkColors[+item.CODE[1]+7].join(',')})`
+          color: item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')}, ${item.CODE.length/10})` : `rgba(${darkColors[+item.CODE[1]+7].join(',')})`
         })
     }
     for(let item of occupationGroups){
@@ -68,6 +66,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
             graph.addEdge(item.CODE.slice(0, accSeparator.includes(item.CODE.slice(-2)[0]) ? item.CODE.length-2 : item.CODE.length-1), item.CODE)
         }
     }
+
     
   //Search
   if(query){
@@ -175,6 +174,30 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         graph.setNodeAttribute(node, "x", positions[node].x);
         graph.setNodeAttribute(node, "y", positions[node].y);
     });
+
+  //   forceAtlas2.assign(graph, {
+  //   iterations: 500,
+  //   settings: {
+  //     gravity: 0.2,
+  //     scalingRatio: 100,
+  //     outboundAttractionDistribution: false,
+  //     linLogMode: false,
+  //     adjustSizes: false,
+  //     barnesHutOptimize: true,
+  //     barnesHutTheta: 0.5,
+  //     jitterTolerance: 1,
+  //   },
+  // });
+
+
+  // noverlap.assign(graph, {
+  //   gridSize: 30,
+  //   margin: 50,
+  //   expansion: 1.1,
+  //   ratio: 1.0,
+  //   iterations: 200, // how many iterations to run
+  // })
+
     loadGraph(graph);
   }, [loadGraph, onShowOccupation, onCloseOccupation, query, groupsToView]);
   
