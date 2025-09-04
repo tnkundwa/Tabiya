@@ -5,7 +5,10 @@ import occupations from "./dataset/occupations.json"
 import occupationSkills from "./dataset/occupation_to_skill_relations.json"
 import Skills from "./dataset/skills.json"
 import skillToSkill from "./dataset/skill_to_skill_relations.json"
-import Search from "./search.jsx"
+// import Search from "./search.jsx"
+import { Header } from "./header"
+import DescriptionSection from "./DescriptionSection"
+
 
 function App (){
   const [showModal, setShowModal] = useState(false)
@@ -50,6 +53,7 @@ function App (){
 
   return (
     <div className="w-screen h-screen">
+      
       <OccupationDetail
         show={showModal}
         onClose={handleClose}
@@ -63,8 +67,18 @@ function App (){
         onGoBack={handleGoBack}
         onOccupationClick={handleOccupationClick}
       />
-      <Search />
-      <TabiaGraph onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
+      {/* <Search /> */}
+      <div className="z-11">
+              <Header/>
+            </div>
+            <div className="flex flex-wrap w-screen h-full">
+            <div className="w-screen lg:w-1/4 z-10">
+              <DescriptionSection/>
+            </div>
+            <div className="w-screen lg:w-3/4 h-2/3 lg:h-full">
+              <TabiaGraph  onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
+            </div>
+        </div>
     </div>
   )
 }
