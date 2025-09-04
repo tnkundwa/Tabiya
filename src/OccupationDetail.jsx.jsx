@@ -1,5 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react'
 import occupationMarketDemand from "./dataset/occupation_market_demand.json"
+import skillToSkill from "./dataset/skill_to_skill_relations.json"
+import Skills from "./dataset/occupation_to_skill_relations.json"
 
 const OccupationDetail = ({
   show,
@@ -15,7 +17,7 @@ const OccupationDetail = ({
   onOccupationClick
 }) => {
   const modalRef = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: window.innerHeight * 0.1 });
+  const [position, setPosition] = useState({ x: window.innerWidth - window.innerWidth/2.5, y: window.innerHeight * 0.1 });
   const [dragging, setDragging] = useState(false);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const marketDemand = occupationMarketDemand.filter(val => val.occupation === occupationId)[0];
@@ -59,7 +61,7 @@ const OccupationDetail = ({
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-start">
+    <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-end">
       <div
         ref={modalRef}
         className="pointer-events-auto bg-white rounded-xl shadow-2xl w-1/3 max-h-[80vh] overflow-y-auto mx-8 flex flex-col py-2 border-gray-200 border-2"
@@ -91,7 +93,7 @@ const OccupationDetail = ({
             </button>
           ) : null}
           <h2 className="text-xl font-bold flex-1">
-            {skillView ? skillView.skillLabel : occupationName}
+            {skillView ? skillView.skillLabel[0].toUpperCase() + skillView.skillLabel.slice(1) : occupationName[0].toUpperCase() + occupationName.slice(1)}
           </h2>
           <button
             className="text-gray-500 hover:text-gray-700 text-2xl font-bold"
@@ -104,6 +106,14 @@ const OccupationDetail = ({
         <div className="p-4 text-left flex-1">
           {skillView ? (
             <>
+              <p className="mb-2 font-semibold">Fundamental skills for {skillView.skillLabel}</p>
+              <div>
+                {skillView.skillsRequiring.length ?(
+                  <ul className="list-disc pl-10">
+                    {skillView.skillsRequiring.map(val => <li className="">{val.PREFERREDLABEL}</li>)}
+                  </ul>
+                ) : <p className='text-gray-500'>No other skills required to achieve {skillView.skillLabel} skill</p>}
+              </div>
               <p className="mb-2 font-semibold">Occupations requiring this skill:</p>
               <p>
                 {occupationsForSkill.map((occ, idx) => (
@@ -124,7 +134,7 @@ const OccupationDetail = ({
                 <span className="font-semibold">Description</span><br />
                 <p>{marketDemand.demand_description}</p>
                 <span className="font-semibold">Growth outlook: </span> { marketDemand.growth_outlook } <br />
-                <span className="font-semibold">World wide annual range:</span> { marketDemand.salary_usd_low }-{marketDemand.salary_usd_high} <br />
+                <span className="font-semibold">World wide annual Salary range:</span> { marketDemand.salary_usd_low }-{marketDemand.salary_usd_high} <br />
                 <span className="font-semibold">Preferrable Qualifications:</span>
                 <ul className='ml-10 list-decimal'>
                   {marketDemand.preferred_qualifications.map(val => <li className=''>{val}</li>)}

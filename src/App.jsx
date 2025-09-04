@@ -29,8 +29,12 @@ function App (){
 
   const handleSkillClick = (skillLabel) => {
     const skillObj = Skills.find(s => s.PREFERREDLABEL === skillLabel)
+    // const skillsRequiringID = skillToSkill.filter(val => skilllObj.ID === skillView.skillId) : []
+    // const skillsRequiring = skillsRequiredID ? Skills.filter(val => skillsRequiredID.includes(val.ID)) : []
     if (!skillObj) return
-    setSkillView({ skillId: skillObj.ID, skillLabel: skillObj.PREFERREDLABEL })
+    const skillsRequiringID = skillToSkill.filter(val => val.REQUIREDID === skillObj.ID).map(val => val.REQUIRINGID)
+    const skillsRequiring = Skills.filter(val => skillsRequiringID.includes(val.ID))
+    setSkillView({ skillId: skillObj.ID, skillLabel: skillObj.PREFERREDLABEL, skillsRequiring })
     const occIds = occupationSkills.filter(os => os.SKILLID === skillObj.ID).map(os => os.OCCUPATIONID)
     const occLabels = occupations.filter(o => occIds.includes(o.ID)).map(o => o.PREFERREDLABEL)
     setOccupationsForSkill(occLabels)
@@ -41,7 +45,7 @@ function App (){
   const handleOccupationClick = (occupationLabel) => {
     const occ = occupations.find(o => o.PREFERREDLABEL === occupationLabel)
     if (!occ) return
-    const SKILLID = occupationSkills.filter(val => val.OCCUPATIONID === clickedOccupationId).map(val => [val.SKILLID, val.RELATIONTYPE])
+    const SKILLID = occupationSkills.filter(val => val.OCCUPATIONID === occ.ID).map(val => [val.SKILLID, val.RELATIONTYPE])
     const skillsRequired = Skills.filter(val => SKILLID.map(el => el[0]).includes(val.ID))
     const essentialSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type !== 'optional')).map(val => val.PREFERREDLABEL)
     const optionalSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type === 'optional')).map(val => val.PREFERREDLABEL)

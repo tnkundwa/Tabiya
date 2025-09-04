@@ -18,13 +18,35 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
   const loadGraph = useLoadGraph();
   const eventRegistry = useRegisterEvents()
   const {query, groupsToView} = useSearchStore();
+  const darkColors = [
+    [26, 35, 126], [0, 77, 64], [38, 50, 56], [74, 20, 140], [183, 28, 28], [109, 76, 65], [55, 71, 79],
+    [136, 14, 79], [62, 39, 35], [13, 71, 161], [1, 87, 155], [51, 105, 30], [130, 119, 23], [198, 40, 40][27, 94, 32]
+  ];
   useEffect(() => {
     const graph = new Graph();
     for(let item of occupationGroups){
-        graph.addNode(item.CODE, {label: item.PREFERREDLABEL, code: item.CODE, id: item.ID, color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${1 - item.CODE.length/10})` : `rgba(44, 33, 146,${1 - item.CODE.length/10})`, size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1)})
+        const originalColor = item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')}, ${1 - item.CODE.length/10})` : `rgba(${darkColors[+item.CODE[1]+7].join(',')})`
+        graph.addNode(item.CODE, {
+          label: item.PREFERREDLABEL,
+          code: item.CODE, id: item.ID,
+          color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${1 - item.CODE.length/10})` : `rgba(44, 33, 146,${1 - item.CODE.length/10})`,
+          size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1),
+          originalColor,
+        })
+        if(item.CODE.length === 1){
+          graph.setNodeAttribute(item.CODE, 'color', originalColor)
+        } else if(item.CODE.length === 2 && item.CODE[0] === 'I'){
+          graph.setNodeAttribute(item.CODE, 'color', originalColor)
+        }
     }
     for(let item of occupations){
-        graph.addNode(item.CODE, {label: item.PREFERREDLABEL, code: item.CODE, id: item.ID, color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${item.CODE.length/10})` : `rgba(44, 33, 146,${item.CODE.length/10})`, size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1)})
+        graph.addNode(item.CODE, {
+          label: item.PREFERREDLABEL,
+          code: item.CODE, id: item.ID,
+          color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${item.CODE.length/10})` : `rgba(44, 33, 146,${item.CODE.length/10})`,
+          size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1),
+          originalColor: item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')}, ${item.CODE.length/10})` : `rgba(${darkColors[+item.CODE[1]+7].join(',')})`
+        })
     }
     for(let item of occupationGroups){
         if(item.CODE.length === 1){
@@ -34,10 +56,8 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
             if(item.CODE[0] !== 'I' ){
                 graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE)
             }else{
-                if(item.CODE.length === 2){
-                    // graph.setNodeAttribute(item.CODE, "color", "darkblue")
-                } else {
-                    graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE, { color: 'rgba(0, 42, 255, 0.4)'})
+                if(item.CODE.length !== 2){
+                  graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE)
                 }
             }
         }
@@ -108,6 +128,45 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
             } else {
                 console.log('zoom');
             }
+        },
+        enterNode: ({node}) => {
+          const liveGraph = sigma.getGraph()
+          const originalColor = liveGraph.getNodeAttribute(node, 'originalColor')
+          liveGraph.forEachNode( val => {
+            val.startsWith(node) ? liveGraph.setNodeAttribute(val, 'color', originalColor) : liveGraph.setNodeAttribute(val, 'color', 'rgb(143, 143, 143, 0.8)')
+            for(let i = 1; i <= node.length; i++) {
+              const parentCode = node[0] !== 'I' ? node.slice(0, i) : node.slice(0, i+1)
+              if('._'.includes(parentCode.slice(-1))) continue
+              liveGraph.setNodeAttribute(parentCode, 'color', originalColor)
+            }
+          })
+          // liveGraph.forEachEdge((edge, attributes, source, target) =>{
+          //   if(source === node.slice(0, node.length-1) || source === node.slice(0, node.length - 2)) {
+          //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'color', originalColor)
+          //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'size', 20)
+          //   } else {
+          //     // liveGraph.setEdgeAttribute(source, target, 'hidden',true)
+          //   }
+          // })
+        },
+        leaveNode: ({node}) => {
+          const liveGraph = sigma.getGraph()
+          let color
+          liveGraph.forEachNode( val => {
+            if(val.includes('.') || val.includes('_')){
+              color = val[0] !== 'I' ? `rgba(0, 100, 0, ${val.length/10})` : `rgba(44, 33, 146,${val.length/10})`
+            } else {
+              // console.log(darkColors);
+              if(val.length === 1){
+                color = `rgba(${darkColors[+val[0]].join(',')})`
+              } else if(val.length === 2 && val[0] === 'I'){
+                color = `rgba(${darkColors[+val[1] + 7].join(',')})`
+              } else {
+                color = val[0] !== 'I' ? `rgba(0, 100, 0, ${1 - val.length/10})` : `rgba(44, 33, 146,${1 - val.length/10})`
+              }
+            }
+            liveGraph.setNodeAttribute(val, 'color', color)
+          })
         }
     })
     
@@ -124,7 +183,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
 
 export const TabiaGraph = ({ onShowOccupation, onCloseOccupation }) => {
   return (
-    <SigmaContainer settings={{renderLabels: false}}>
+    <SigmaContainer settings={{renderLabels: false}} style={{backgroundColor: 'whitesmoke'}}>
       <GraphComponent onShowOccupation={onShowOccupation} onCloseOccupation={onCloseOccupation} />
       <ControlsContainer position="bottom-right">
         <MiniMap width="100px" height="100px"/>
