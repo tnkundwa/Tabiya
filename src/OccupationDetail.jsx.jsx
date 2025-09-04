@@ -17,7 +17,7 @@ const OccupationDetail = ({
   onOccupationClick
 }) => {
   const modalRef = useRef(null);
-  const [position, setPosition] = useState({ x: window.innerWidth - window.innerWidth/2.5, y: window.innerHeight * 0.1 });
+  const [position, setPosition] = useState({ x: window.innerWidth - window.innerWidth/2.7, y: window.innerHeight * 0.1 });
   const [dragging, setDragging] = useState(false);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const marketDemand = occupationMarketDemand.filter(val => val.occupation === occupationId)[0];
