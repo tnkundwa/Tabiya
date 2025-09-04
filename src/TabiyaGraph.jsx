@@ -133,7 +133,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
 
 export const TabiaGraph = ({ onShowOccupation, onCloseOccupation }) => {
   return (
-    <SigmaContainer>
+    <SigmaContainer settings={{renderLabels: false}}>
       <GraphComponent onShowOccupation={onShowOccupation} onCloseOccupation={onCloseOccupation} />
     </SigmaContainer>
   );
