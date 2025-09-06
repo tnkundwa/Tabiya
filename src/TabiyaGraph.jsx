@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { circlepack, circular, random } from "graphology-layout";
 import forceAtlas2 from "graphology-layout-forceatlas2"
 import noverlap from "graphology-layout-noverlap";
+import { LayoutForceAtlas2Control } from "@react-sigma/layout-forceatlas2";
 import occupationGroups from "./dataset/occupation_groups.json"
 import occupations from "./dataset/occupations.json"
 import Skills from "./dataset/skills.json"
@@ -12,6 +13,9 @@ import skillToSkill from "./dataset/skill_to_skill_relations.json"
 import occupationSkills from "./dataset/occupation_to_skill_relations.json"
 import { useSearchStore } from "./store.jsx";
 import { MiniMap } from "@react-sigma/minimap";
+// import CompassMini from "./compassMini.jsx";
+
+
 
 export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
   const sigma = useSigma()
@@ -26,6 +30,9 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
   ];
   useEffect(() => {
     const graph = new Graph();
+    const occupationIds = [...new Set(occupationSkills.map(val => val.OCCUPATIONID))]
+    const numberOfSkills = occupationIds.map(val => occupationSkills.filter(item => item.OCCUPATIONID === val).length)
+    // console.log(Math.max(...numberOfSkills));
     for(let item of occupationGroups){
         const originalColor = item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')}, ${1 - item.CODE.length/10})` : `rgba(${darkColors[+item.CODE[1]+7].join(',')})`
         graph.addNode(item.CODE, {
@@ -33,7 +40,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
           code: item.CODE, id: item.ID,
           // color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${1 - item.CODE.length/10})` : `rgba(44, 33, 146,${1 - item.CODE.length/10})`,
           color: originalColor,
-          size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1),
+          size: item.CODE[0] !== 'I' ? 15/item.CODE.length : 15/(item.CODE.length - 1),
           originalColor,
         })
     }
@@ -42,7 +49,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
           label: item.PREFERREDLABEL,
           code: item.CODE, id: item.ID,
           // color: item.CODE[0] !== 'I' ? `rgba(0, 100, 0, ${item.CODE.length/10})` : `rgba(44, 33, 146,${item.CODE.length/10})`,
-          size: item.CODE[0] !== 'I' ? 20/item.CODE.length : 20/(item.CODE.length - 1),
+          size: numberOfSkills[occupationIds.findIndex(val => val === item.ID)] * 8/340 + 2,
           color: item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')}, ${item.CODE.length/10})` : `rgba(${darkColors[+item.CODE[1]+7].join(',')})`
         })
     }
@@ -151,28 +158,18 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         leaveNode: ({node}) => {
           const liveGraph = sigma.getGraph()
           let color
-          liveGraph.forEachNode( val => {
-            if(val.includes('.') || val.includes('_')){
-              color = val[0] !== 'I' ? `rgba(0, 100, 0, ${val.length/10})` : `rgba(44, 33, 146,${val.length/10})`
-            } else {
-              // console.log(darkColors);
-              if(val.length === 1){
-                color = `rgba(${darkColors[+val[0]].join(',')})`
-              } else if(val.length === 2 && val[0] === 'I'){
-                color = `rgba(${darkColors[+val[1] + 7].join(',')})`
-              } else {
-                color = val[0] !== 'I' ? `rgba(0, 100, 0, ${1 - val.length/10})` : `rgba(44, 33, 146,${1 - val.length/10})`
-              }
-            }
-            liveGraph.setNodeAttribute(val, 'color', color)
+          liveGraph.forEachNode(val => {
+            liveGraph.setNodeAttribute(val, 'color', val[0] !== 'I' ?  `rgba(${darkColors[+val[0]]})` : `rgba(${darkColors[+val[1] + 7]})`)
           })
         }
     })
     
-    const positions = circlepack(graph);
+    // const positions = circular(graph);
     graph.forEachNode((node) => {
-        graph.setNodeAttribute(node, "x", positions[node].x);
-        graph.setNodeAttribute(node, "y", positions[node].y);
+        // graph.setNodeAttribute(node, "x",  positions[node].x);
+        // graph.setNodeAttribute(node, "y",  positions[node].y);
+        graph.setNodeAttribute(node, "x", node[0] !== 'I' ? +node[0] * 2 : -((+node[1] - 2) * 2));  
+        graph.setNodeAttribute(node, "y", node[0] !== 'I' ? node.length : node.length - 1);
     });
 
   //   forceAtlas2.assign(graph, {
@@ -210,6 +207,19 @@ export const TabiaGraph = ({ onShowOccupation, onCloseOccupation }) => {
       <GraphComponent onShowOccupation={onShowOccupation} onCloseOccupation={onCloseOccupation} />
       <ControlsContainer position="bottom-right">
         <MiniMap width="100px" height="100px"/>
+        <LayoutForceAtlas2Control 
+        autoRunFor={18000}
+        settings={{
+          gravity: 0,
+          scalingRatio: 100,
+          strongGravityMode: false,
+          edgeWeightInfluence: 0,
+          linLogMode: false,
+          slowDown: 1,
+          adjustSizes: true
+        }
+        }
+        />
       </ControlsContainer>
     </SigmaContainer>
   );

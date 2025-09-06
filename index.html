@@ -4,10 +4,56 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js"></script>
     <title>Vite + React</title>
+    <style>
+      /* Keep the FAB visible and chat at bottom-right */
+      #webchat .bpWebchat {
+        position: fixed !important;
+        bottom: 20px;
+        right: 20px;
+        width: 300px;
+        height: 600px;
+        max-width: 90%;
+        max-height: 80%;
+        /* z-index: 9999; */
+      }
+
+      #webchat .bpFab {
+        display: block !important;
+        bottom: 20px !important;
+        right: 20px !important;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="webchat"></div>
+
+    <script>
+      // Initialize the bot
+      window.botpress.init({
+        botId: "0f7123d1-48ab-4fd9-bfee-91a48da84166",
+        clientId: "ae0eb382-9cf0-496c-83b6-ea617541665f",
+        selector: "#webchat",
+        configuration: {
+          version: "v2",
+          botName: "Tabiya Compass Mini",
+          color: "#3276EA",
+          themeMode: "light",
+          variant: "solid",
+          headerVariant: "glass",
+          radius: 4,
+          feedbackEnabled: true
+        }
+      });
+
+      // Optional: Open automatically on page load
+      window.botpress.on("webchat:ready", () => {
+        window.botpress.open();
+      });
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

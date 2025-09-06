@@ -61,7 +61,7 @@ const OccupationDetail = ({
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-end">
+    <div className="fixed inset-0 z-80 pointer-events-none flex items-center justify-end">
       <div
         ref={modalRef}
         className="pointer-events-auto bg-white rounded-xl shadow-2xl w-1/3 max-h-[80vh] overflow-y-auto mx-8 flex flex-col py-2 border-gray-200 border-2"

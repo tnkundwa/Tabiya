@@ -8,6 +8,7 @@ import skillToSkill from "./dataset/skill_to_skill_relations.json"
 // import Search from "./search.jsx"
 import { Header } from "./header"
 import DescriptionSection from "./DescriptionSection"
+// import Ai from "./compassMini.jsx"
 
 
 function App (){
@@ -76,12 +77,13 @@ function App (){
               <Header/>
             </div>
             <div className="flex flex-wrap w-screen h-full">
-            <div className="w-screen lg:w-1/4 z-10">
+            <div className="w-screen md:w-1/4 z-10">
               <DescriptionSection/>
             </div>
-            <div className="w-screen lg:w-3/4 h-2/3 lg:h-full">
+            <div className="w-screen md:w-3/4 h-2/3 md:h-full">
               <TabiaGraph  onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
             </div>
+            {/* <CompassMini/> */}
         </div>
     </div>
   )
