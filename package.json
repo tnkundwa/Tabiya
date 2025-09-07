@@ -1,8 +1,20 @@
 {
-  "name": "Tabiya",
-  "private": true,
+  "name": "tabiya",
   "version": "0.0.0",
+  "private": true,
+  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "homepage": "https://github.com/4rGervais/code2unlock#readme",
+  "bugs": {
+    "url": "https://github.com/4rGervais/code2unlock/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4rGervais/code2unlock.git"
+  },
+  "license": "ISC",
+  "author": "",
   "type": "module",
+  "main": "api.js",
   "scripts": {
     "preinstall": "npx npm-force-resolutions",
     "dev": "vite",
