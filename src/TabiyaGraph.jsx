@@ -200,9 +200,15 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
 
 export const TabiaGraph = ({ onShowOccupation, onCloseOccupation }) => {
   return (
-    <SigmaContainer settings={{renderLabels: false}} style={{backgroundColor: 'whitesmoke'}}>
+    <SigmaContainer 
+      settings={{
+        renderLabels: false,
+        maxCameraRatio: 1.5,
+        minCameraRatio: 0.05
+      }} 
+      style={{backgroundColor: 'whitesmoke'}}>
       <GraphComponent onShowOccupation={onShowOccupation} onCloseOccupation={onCloseOccupation} />
-      <ControlsContainer position="bottom-right">
+      <ControlsContainer position="top-right">
         <MiniMap width="100px" height="100px"/>
       </ControlsContainer>
     </SigmaContainer>

@@ -56,7 +56,7 @@ function App (){
   }
 
   return (
-    <div className="w-screen h-screen">
+    <div className="w-screen h-screen overflow-hidden">
       
       <OccupationDetail
         show={showModal}
@@ -72,17 +72,17 @@ function App (){
         onOccupationClick={handleOccupationClick}
       />
       {/* <Search /> */}
-      <div className="z-11">
+            <div className="z-11">
               <Header/>
             </div>
             <div className="flex flex-wrap w-screen h-full">
-            <div className="w-screen lg:w-1/4 z-10">
-              <DescriptionSection/>
+              <div className="overflow-y-scroll lg:w-1/4 h-120 z-10">
+                <DescriptionSection/>
+              </div>
+              <div className="w-screen lg:w-3/4 h-2/3 lg:h-full">
+                <TabiaGraph  onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
+              </div>
             </div>
-            <div className="w-screen lg:w-3/4 h-2/3 lg:h-full">
-              <TabiaGraph  onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
-            </div>
-        </div>
     </div>
   )
 }

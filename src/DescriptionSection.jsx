@@ -41,12 +41,12 @@ const DescriptionSection = () => {
 
 
   return (
-    <div className="section bg-white mx-2 border-r-1 border-gray-400 px-2 h-screen overflow-y-auto ">
-      <h2 className='text-lg font-bold py-4'>Visualization Guide</h2>
-      <div className='border-b-1 border-gray-400 pr-2'>
-        <div onClick={toggleDescription} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Description</h1> <span>{isOpen ? '▲' : '▼'} </span></div>
-        {isOpen && (
-          <div className="section-content text-sm py-4 ">
+    <div className="section px-2  ">
+      <h2 className='text-lg font-bold text-center py-4'>Visualization Guide</h2>
+      <div className={`rounded-2xl px-4 ${!isOpen? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+        <div onClick={toggleDescription} className="section-header  flex justify-between py-5 cursor-pointer text-sm"> <h1 className='font-semibold'>Description</h1> <span className={`transition-all ease-in-out duration-500 ${isOpen? "rotate-180":"rotate-none"}`}>▼</span></div>
+        {/* {isOpen && ( */}
+          <div className={`section-content text-sm transition-all ease-in-out duration-500 overflow-hidden  ${isOpen ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `} >
             <p className=' p-2'>
               This tool visualizes the relationships between occupations and the skills they require. Each node represents either an occupation or a skill, and edges (lines) represent associations between them.
             </p>
@@ -54,14 +54,14 @@ const DescriptionSection = () => {
               By exploring the graph, you can see how different careers are connected through shared skills, identify skill gaps, and discover career transition pathways.
             </p>
           </div>
-        )}
+        {/* )} */}
 
       </div>
 
-      <div className='border-b-1 border-gray-400 pr-2'>
-        <div onClick={toggleHowitWorks} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>How it works</h1> <span>{howItWorks ? '▲' : '▼'} </span></div>
-        {howItWorks && (
-          <div className="section-content text-sm py-4 ">
+      <div className={`rounded-2xl px-4 ${!howItWorks? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+        <div onClick={toggleHowitWorks} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>How It Works</h1> <span className={`transition-all ease-in-out duration-500 ${howItWorks? "rotate-180":"rotate-none"}`}>▼</span></div>
+        {/* {howItWorks && ( */}
+          <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${howItWorks ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}  >
             <ul className='p-2 pl-5 list-disc'>
               <li> <span className='font-semibold'>Click on nodes </span> to view details (occupation name, skill description)</li>
               <li> <span className='font-semibold'>Hover over a node </span> to highlight its connections</li>
@@ -70,32 +70,30 @@ const DescriptionSection = () => {
               <li> <span className='font-semibold'>Node size </span>  indicates importance (larger nodes have more connections)</li>
             </ul>
           </div>
-        )}
+        {/* )} */}
 
       </div>
-      <div className='border-b-1 border-gray-400 pr-2'>
-        <div onClick={toggleLegend} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Legend</h1> <span>{Legend ? '▲' : '▼'} </span></div>
-        {Legend && (
-          <div className="section-content text-sm py-2 ">
+      <div className={`rounded-2xl px-4 ${!Legend? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+        <div onClick={toggleLegend} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Legend</h1> <span className={`transition-all ease-in-out duration-500 ${Legend? "rotate-180":"rotate-none"}`}>▼</span></div>
+        {/* {Legend && ( */}
+          <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${Legend ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}>
             <ul className='p-2'>
               <li>🟢Seen economy</li>
               <li>💜unseen economy</li>
             </ul>
           </div>
-        )}
+        {/* )} */}
       </div>
-      <h2 className='text-lg font-bold py-4'>Filters & Controls</h2>
-      <div className='border-b-1 border-gray-400 pr-2'>
-        <div onClick={toggleClusters} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Clusters</h1> <span>{clusters ? '▲' : '▼'} </span></div>
-        {clusters && (
-          <div className="section-content text-sm ">
-            {/* clustering  */}
-            <div className="bg-white w-68">
+      <h2 className='text-lg font-bold text-center py-4'>Filters & Controls</h2>
+      <div className={`rounded-2xl px-4 ${!clusters? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+        <div onClick={toggleClusters} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Clusters</h1> <span className={`transition-all ease-in-out duration-500 ${clusters? "rotate-180":"rotate-none"}`}>▼</span></div>
+        {/* {clusters && ( */}
+          <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${clusters ? "py-4 " : "opacity-0 max-h-0"} `}>
+            <div className=" w-68">
               <h2>Select What to See on the Graph </h2>
-              <form action="">
-                {/* <input onClick={selectAll} type="checkbox" name="" id=""  /> Select All */}
+              <form className="">
                 {allGroups.map(a => {
-                  return (<label className="block">
+                  return (<label className="mb-2 block">
                     <input type="checkbox" name={a.CODE} value={a.PREFERREDLABEL} onChange={checkClick} />
                     {` ${a.PREFERREDLABEL}`}
                   </label>)
@@ -105,7 +103,7 @@ const DescriptionSection = () => {
 
             </div>
           </div>
-        )}
+        {/* )} */}
 
       </div>
 
