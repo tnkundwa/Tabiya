@@ -144,28 +144,30 @@ const OccupationDetail = ({
                   {marketDemand.high_demand_countries.map(val => <li className=''>{val}</li>)}
                 </ul>
               </div>
-              <p className="mb-2">
+              <div className="mb-2 ">
                 <span className="font-semibold">Essential Skills:</span>{' '}
-                {essentialSkills.map((skill, idx) => (
-                  <span
-                    className="cursor-pointer hover:text-blue-700 hover:font-bold"
-                    onClick={() => onSkillClick(skill)}
-                  >
-                    {skill}{idx < essentialSkills.length - 1 ? ', ' : ''}
-                  </span>
-                ))}
-              </p>
-              <p>
+                <div className='flex flex-wrap'>
+                  {essentialSkills.map((skill, idx) => (
+                    <div
+                      className="cursor-pointer px-2 py-1 m-1 bg-[#00FF91] rounded-xl text-[#08294E] transition-all ease-in-out duration-200 font-semibold hover:scale-105"
+                      onClick={() => onSkillClick(skill)}
+                    >
+                      {skill}{idx < essentialSkills.length - 1 ? ', ' : ''}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className=''>
                 <span className="font-semibold">Optional Skills:</span>{' '}
                 {optionalSkills.map((skill, idx) => (
-                  <span
-                    className="cursor-pointer hover:text-blue-700 hover:font-bold"
+                  <div
+                    className="cursor-pointer rounded-xl px-2 py-1 m-1 bg-[#00FF91] text-[#08294E] transition-all ease-in-out duration-200 font-semibold hover:scale-105"
                     onClick={() => onSkillClick(skill)}
                   >
                     {skill}{idx < optionalSkills.length - 1 ? ', ' : ''}
-                  </span>
+                  </div>
                 ))}
-              </p>
+              </div>
             </>
           )}
         </div>
