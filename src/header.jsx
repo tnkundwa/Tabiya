@@ -1,16 +1,18 @@
 import { Network } from 'lucide-react';
 import Search from './search';
+// #00FF91
+// #2A746B
 export function Header() {
   return (
-    <header className="border-b px-6 py-4 flex justify-between">
+    <header className="border-b px-6 flex justify-between ">
       <div className="flex items-center gap-4 ">
-        <Network className="h-8 w-8 " />
+        <img src="src/assets/tabiya-logo.png" className='w-50 h-20' />
         <div>
-          <h1 className="text-2xl font-medium">
-            Network of Occupations and Skills
+          <h1 className="text-3xl text-[#2A746B] font-bold">
+            Graph Navigator
           </h1>
-          <p className="text-sm mt-1">
-            An interactive graph exploring how skills connect different careers
+          <p className="text-sm text-[#2A746B] mt-1">
+            Where professionals meet professions
           </p>
         </div>
       </div>

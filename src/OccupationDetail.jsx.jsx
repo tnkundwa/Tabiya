@@ -122,7 +122,7 @@ const OccupationDetail = ({
                     className="cursor-pointer hover:text-blue-700 hover:font-bold"
                     onClick={() => onOccupationClick(occ)}
                   >
-                    {occ}{idx < occupationsForSkill.length - 1 ? ', ' : ''}
+                    {occ}
                   </span>
                 ))}
               </p>
@@ -144,28 +144,32 @@ const OccupationDetail = ({
                   {marketDemand.high_demand_countries.map(val => <li className=''>{val}</li>)}
                 </ul>
               </div>
-              <p className="mb-2">
+              <div className="mb-2 ">
                 <span className="font-semibold">Essential Skills:</span>{' '}
-                {essentialSkills.map((skill, idx) => (
-                  <span
-                    className="cursor-pointer hover:text-blue-700 hover:font-bold"
-                    onClick={() => onSkillClick(skill)}
-                  >
-                    {skill}{idx < essentialSkills.length - 1 ? ', ' : ''}
-                  </span>
-                ))}
-              </p>
-              <p>
+                <div className='flex flex-wrap'>
+                  {essentialSkills.map((skill, idx) => (
+                    <div
+                      className="cursor-pointer p-2 m-1 shadow-md bg-[rgba(0,0,0,0.05)] rounded-xl text-[#08294E] transition-all ease-in-out duration-200 font-semibold hover:scale-105"
+                      onClick={() => onSkillClick(skill)}
+                    >
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className=''>
                 <span className="font-semibold">Optional Skills:</span>{' '}
-                {optionalSkills.map((skill, idx) => (
-                  <span
-                    className="cursor-pointer hover:text-blue-700 hover:font-bold"
-                    onClick={() => onSkillClick(skill)}
-                  >
-                    {skill}{idx < optionalSkills.length - 1 ? ', ' : ''}
-                  </span>
-                ))}
-              </p>
+                <div className='flex flex-wrap'>
+                  {optionalSkills.map((skill, idx) => (
+                    <div
+                      className="cursor-pointer flex rounded-xl shadow-md p-2 bg-[rgba(0,0,0,0.05)] m-1  text-[#08294E] transition-all ease-in-out duration-200 font-semibold hover:scale-105"
+                      onClick={() => onSkillClick(skill)}
+                    >
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </>
           )}
         </div>
