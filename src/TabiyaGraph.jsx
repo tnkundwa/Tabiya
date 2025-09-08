@@ -148,7 +148,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         },
         enterNode: ({node}) => {
           // Strict check for hoverEnabled
-          if (typeof hoverEnabled !== "boolean" || !hoverEnabled) return;
+          // if (typeof hoverEnabled !== "boolean" || !hoverEnabled) return;
           const liveGraph = sigma.getGraph();
           const originalColor = liveGraph.getNodeAttribute(node, 'originalColor');
           liveGraph.forEachNode(val => {
