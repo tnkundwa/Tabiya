@@ -41,7 +41,7 @@ const DescriptionSection = () => {
 
 
   return (
-    <div className="section px-2  ">
+    <div className="section px-2 ">
       <h2 className='text-lg text-[#08294E] font-bold text-center py-4'>Visualization Guide</h2>
       <div className={`rounded-2xl px-4 ${!isOpen? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
         <div onClick={toggleDescription} className="section-header  flex justify-between py-5 cursor-pointer text-sm"> <h1 className='font-semibold'>Description</h1> <span className={`transition-all ease-in-out duration-500 ${isOpen? "rotate-180":"rotate-none"}`}>▼</span></div>
