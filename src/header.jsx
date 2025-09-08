@@ -8,7 +8,7 @@ export function Header() {
       <div className="flex items-center gap-4 ">
         <img src="src/assets/tabiya-logo.png" className='w-50 h-20' />
         <div>
-          <h1 className="text-3xl text-[#00FF91] font-bold">
+          <h1 className="text-3xl text-[#2A746B] font-bold">
             Graph Navigator
           </h1>
           <p className="text-sm text-[#2A746B] mt-1">
