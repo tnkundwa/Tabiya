@@ -146,26 +146,30 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
               }
           }
         },
-        // enterNode: ({node}) => {
-        //   const liveGraph = sigma.getGraph()
-        //   const originalColor = liveGraph.getNodeAttribute(node, 'originalColor')
-        //   liveGraph.forEachNode( val => {
-        //     val.startsWith(node) ? liveGraph.setNodeAttribute(val, 'color', originalColor) : liveGraph.setNodeAttribute(val, 'color', 'rgb(143, 143, 143, 0.8)')
-        //     for(let i = 1; i <= node.length; i++) {
-        //       const parentCode = node[0] !== 'I' ? node.slice(0, i) : node.slice(0, i+1)
-        //       if('._'.includes(parentCode.slice(-1))) continue
-        //       liveGraph.setNodeAttribute(parentCode, 'color', originalColor)
-        //     }
-        //   })
-        //   // liveGraph.forEachEdge((edge, attributes, source, target) =>{
-        //   //   if(source === node.slice(0, node.length-1) || source === node.slice(0, node.length - 2)) {
-        //   //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'color', originalColor)
-        //   //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'size', 20)
-        //   //   } else {
-        //   //     // liveGraph.setEdgeAttribute(source, target, 'hidden',true)
-        //   //   }
-        //   // })
-        // },
+        enterNode: ({node}) => {
+          // Strict check for hoverEnabled
+          if (typeof hoverEnabled !== "boolean" || !hoverEnabled) return;
+          const liveGraph = sigma.getGraph();
+          const originalColor = liveGraph.getNodeAttribute(node, 'originalColor');
+          liveGraph.forEachNode(val => {
+            val.startsWith(node)
+              ? liveGraph.setNodeAttribute(val, 'color', originalColor)
+              : liveGraph.setNodeAttribute(val, 'color', 'rgb(143, 143, 143, 0.8)');
+            for (let i = 1; i <= node.length; i++) {
+              const parentCode = node[0] !== 'I' ? node.slice(0, i) : node.slice(0, i + 1);
+              if ('._'.includes(parentCode.slice(-1))) continue;
+              liveGraph.setNodeAttribute(parentCode, 'color', originalColor);
+            }
+          })
+          // liveGraph.forEachEdge((edge, attributes, source, target) =>{
+          //   if(source === node.slice(0, node.length-1) || source === node.slice(0, node.length - 2)) {
+          //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'color', originalColor)
+          //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'size', 20)
+          //   } else {
+          //     // liveGraph.setEdgeAttribute(source, target, 'hidden',true)
+          //   }
+          // })
+        },
         // leaveNode: ({node}) => {
         //   const liveGraph = sigma.getGraph()
         //   let color

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import occupationalGroups from "./dataset/occupation_groups";
 import { useSearchStore } from "./store"
 
+const  darkColors = ["#1a237e", "#004d40", "#263238", "#4a148c", "#b71c1c", "#6d4c41", "#37474f", "#880e4f", "#3e2723", "#0d47a1", "#01579b", "#33691e", "#827717", "#c62828", "#1b5e20"];
 
 const DescriptionSection = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,10 +42,10 @@ const DescriptionSection = () => {
 
 
   return (
-    <div className="section px-2 ">
+    <div className="section text-[#08294E] px-2  ">
       <h2 className='text-lg text-[#08294E] font-bold text-center py-4'>Visualization Guide</h2>
       <div className={`rounded-2xl px-4 ${!isOpen? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
-        <div onClick={toggleDescription} className="section-header  flex justify-between py-5 cursor-pointer text-sm"> <h1 className='font-semibold'>Description</h1> <span className={`transition-all ease-in-out duration-500 ${isOpen? "rotate-180":"rotate-none"}`}>▼</span></div>
+        <div onClick={toggleDescription} className="section-header  flex justify-between py-5 cursor-pointer text-sm"> <h1 className='font-bold'>Description</h1> <span className={`transition-all ease-in-out duration-500 ${isOpen? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {isOpen && ( */}
           <div className={`section-content text-sm transition-all ease-in-out duration-500 overflow-hidden  ${isOpen ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `} >
             <p className=' p-2'>
@@ -59,7 +60,7 @@ const DescriptionSection = () => {
       </div>
 
       <div className={`rounded-2xl px-4 ${!howItWorks? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
-        <div onClick={toggleHowitWorks} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>How It Works</h1> <span className={`transition-all ease-in-out duration-500 ${howItWorks? "rotate-180":"rotate-none"}`}>▼</span></div>
+        <div onClick={toggleHowitWorks} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-bold'>How It Works</h1> <span className={`transition-all ease-in-out duration-500 ${howItWorks? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {howItWorks && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${howItWorks ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}  >
             <ul className='p-2 pl-5 list-disc'>
@@ -74,27 +75,27 @@ const DescriptionSection = () => {
 
       </div>
       <div className={`rounded-2xl px-4 ${!Legend? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
-        <div onClick={toggleLegend} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Legend</h1> <span className={`transition-all ease-in-out duration-500 ${Legend? "rotate-180":"rotate-none"}`}>▼</span></div>
+        <div onClick={toggleLegend} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-bold'>Legend</h1> <span className={`transition-all ease-in-out duration-500 ${Legend? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {Legend && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${Legend ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}>
             <ul className='p-2'>
-              <li>🟢Seen economy</li>
-              <li>💜unseen economy</li>
+              <li> <div className='rounded-xl inline-block w-8 h-4 bg-green-500'></div> Seen economy</li>
+              <li> <div className='rounded-xl inline-block w-8 h-4 bg-purple-500'></div> Unseen economy</li>
             </ul>
           </div>
         {/* )} */}
       </div>
       <h2 className='text-lg font-bold text-[#08294E] text-center py-4'>Filters & Controls</h2>
       <div className={`rounded-2xl px-4 ${!clusters? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
-        <div onClick={toggleClusters} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-semibold'>Clusters</h1> <span className={`transition-all ease-in-out duration-500 ${clusters? "rotate-180":"rotate-none"}`}>▼</span></div>
+        <div onClick={toggleClusters} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-bold'>Clusters</h1> <span className={`transition-all ease-in-out duration-500 ${clusters? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {clusters && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${clusters ? "py-4 " : "opacity-0 max-h-0"} `}>
             <div className=" w-68">
-              <h2>Select What to See on the Graph </h2>
+              <h2 className='my-4 font-bold text'>Select What to See on the Graph </h2>
               <form className="">
                 {allGroups.map(a => {
-                  return (<label className="mb-2 block">
-                    <input type="checkbox" name={a.CODE} value={a.PREFERREDLABEL} onChange={checkClick} />
+                  return (<label className="cursor-pointer hover:scale-106 transition-all duration-600 ease-in-out mb-3 block shadow-md py-1 rounded-xl w-60 font-semibold flex items-center">
+                    <input type="checkbox" name={a.CODE} value={a.PREFERREDLABEL} style={{backgroundColor: !isNaN(a.CODE)? darkColors[a.CODE]: darkColors[+a.CODE[1]+ 7]}} onChange={checkClick} className={`transition-all ease-in-out duration-500 appearance-none cursor-pointer border text-white font-semibold p-2 rounded-full checked:after:text-sm checked:px-1 checked:py-0 mx-2 checked:after:content-["✓"]  `}/>
                     {` ${a.PREFERREDLABEL}`}
                   </label>)
                 })}

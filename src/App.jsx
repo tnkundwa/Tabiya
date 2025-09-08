@@ -14,14 +14,16 @@ function App (){
   const [showModal, setShowModal] = useState(false)
   const [occupationName, setOccupationName] = useState("")
   const [essentialSkills, setEssentialSkills] = useState([])
+  const [occupationDescription, setOccupationDescription] = useState();
   const [occupationId, setOccupationId] = useState();
   const [optionalSkills, setOptionalSkills] = useState([])
   const [skillView, setSkillView] = useState(null)
   const [occupationsForSkill, setOccupationsForSkill] = useState([])
 
-  const handleShowOccupation = (name, id, essential, optional) => {
+  const handleShowOccupation = (name, id, description, essential, optional) => {
     setOccupationName(name)
     setOccupationId(id)
+    setOccupationDescription(description)
     setEssentialSkills(essential)
     setOptionalSkills(optional)
     setSkillView(null)
@@ -37,7 +39,7 @@ function App (){
     if (!skillObj) return
     const skillsRequiringID = skillToSkill.filter(val => val.REQUIREDID === skillObj.ID).map(val => val.REQUIRINGID)
     const skillsRequiring = Skills.filter(val => skillsRequiringID.includes(val.ID))
-    setSkillView({ skillId: skillObj.ID, skillLabel: skillObj.PREFERREDLABEL, skillsRequiring })
+    setSkillView({ skillId: skillObj.ID, skillLabel: skillObj.PREFERREDLABEL, skillsRequiring, DESCRIPTION: skillObj.DESCRIPTION })
     const occIds = occupationSkills.filter(os => os.SKILLID === skillObj.ID).map(os => os.OCCUPATIONID)
     const occLabels = occupations.filter(o => occIds.includes(o.ID)).map(o => o.PREFERREDLABEL)
     setOccupationsForSkill(occLabels)
@@ -52,7 +54,7 @@ function App (){
     const skillsRequired = Skills.filter(val => SKILLID.map(el => el[0]).includes(val.ID))
     const essentialSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type !== 'optional')).map(val => val.PREFERREDLABEL)
     const optionalSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type === 'optional')).map(val => val.PREFERREDLABEL)
-    handleShowOccupation(occ.PREFERREDLABEL, occ.ID, essentialSkills, optionalSkills)
+    handleShowOccupation(occ.PREFERREDLABEL, occ.ID, occ.DESCRIPTION, essentialSkills, optionalSkills)
   }
 
   return (
@@ -62,6 +64,7 @@ function App (){
         show={showModal}
         onClose={handleClose}
         occupationName={occupationName}
+        occupationDescription = {occupationDescription}
         occupationId={occupationId}
         essentialSkills={essentialSkills}
         optionalSkills={optionalSkills}
