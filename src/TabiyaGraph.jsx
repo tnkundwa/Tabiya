@@ -54,22 +54,20 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
             // graph.addEdge('Occupations', item.CODE)
         } else{
             if(item.CODE[0] !== 'I' ){
-                graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE)
+                graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE, {color: `rgba(${darkColors[+item.CODE[0]].join(',')})`})
             }else{
                 if(item.CODE.length !== 2){
-                  graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE)
+                  graph.addEdge(item.CODE.slice(0, item.CODE.length-1), item.CODE, {color: `rgba(${darkColors[+item.CODE[1] + 7].join(',')})`})
                 }
             }
         }
     }
+    const occSeparator = '._'
     for(let item of occupations){
-        if(item.CODE.length > 2){
-            const accSeparator = '._'
-            graph.addEdge(item.CODE.slice(0, accSeparator.includes(item.CODE.slice(-2)[0]) ? item.CODE.length-2 : item.CODE.length-1), item.CODE)
-        }
+      const occSeparator = '._'
+      graph.addEdge(item.CODE.slice(0, occSeparator.includes(item.CODE.slice(-2)[0]) ? item.CODE.length-2 : item.CODE.length-1), item.CODE, {color: item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')})` : `rgba(${darkColors[+item.CODE[1] + 7].join(',')})`})
     }
-    
-  //Search
+    graph.forEachEdge((edge) => graph.setEdgeAttribute(edge, 'hidden', true))
   if(query){
     // console.log(query);
     
@@ -97,77 +95,96 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
   }
     eventRegistry({
         clickNode: ({node}) => {
-        const liveGraph = sigma.getGraph()
+          const liveGraph = sigma.getGraph();
 
-        camera.gotoNode(node, { duration: 1000 });
-        setTimeout(() => {
-            camera.zoomIn({duration: 500})
-        }, 900);
+          // Hide all edges
+          liveGraph.forEachEdge((edge) => {
+            liveGraph.setEdgeAttribute(edge, 'hidden', true);
+          });
 
-        const unConnected = [...liveGraph.nodes()].filter(nod => !nod.startsWith(node))
-        unConnected.forEach(nod => liveGraph.setNodeAttribute(nod, "hidden", true))
+          // Highlight only children (no parent, no grandchildren)
+          const children = [...liveGraph.nodes()].filter(
+            nod =>
+              nod.startsWith(node) &&
+              nod.length === node.length + (nod.includes('.') || nod.includes('_') ? 2 : 1)
+          );
+          const highlightedNodes = [node, ...children];
 
-        const connected = [...liveGraph.nodes()].filter(nod => nod.startsWith(node))
-        // connected.forEach(nod => liveGraph.edges(nod).forEach(edge => liveGraph.setEdgeAttribute(edge,  "size", 10) ))
+          // Set color for highlighted nodes
+          highlightedNodes.forEach(nod => {
+            liveGraph.setNodeAttribute(
+              nod,
+              "color",
+              `rgba(${darkColors[nod[0] !== 'I' ? +nod[0] : +nod[1] + 7].join(',')})`
+            );
+          });
 
-      
-            liveGraph.setNodeAttribute(node, "color", "black")
-            if(node.includes('.') || node.includes('_')){
-                const clickedOccupationId = liveGraph.getNodeAttribute(node, 'id')
-                const clickedOccupationName = liveGraph.getNodeAttribute(node, 'label')
-                const SKILLID = occupationSkills.filter(val => val.OCCUPATIONID === clickedOccupationId).map(val => [val.SKILLID, val.RELATIONTYPE])
-                const skillsRequired = Skills.filter(val => SKILLID.map(el => el[0]).includes(val.ID))
-                const essentialSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type !== 'optional')).map(val => val.PREFERREDLABEL)
-                const optionalSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type === 'optional')).map(val => val.PREFERREDLABEL)
-                
-                console.log( node,skillsRequired, essentialSkills.length, optionalSkills.length)
-                // console.log(essentialSkills, optionalSkills);
-                if (onShowOccupation) {
-                  onShowOccupation(clickedOccupationName, clickedOccupationId, essentialSkills, optionalSkills)
-                }
-            } else {
-                console.log('zoom');
+          // Show only edges attached to highlighted nodes
+          liveGraph.forEachEdge((edge, attributes, source, target) => {
+            if (highlightedNodes.includes(source) && highlightedNodes.includes(target)) {
+              liveGraph.setEdgeAttribute(edge, 'hidden', false);
             }
-        },
-        enterNode: ({node}) => {
-          const liveGraph = sigma.getGraph()
-          const originalColor = liveGraph.getNodeAttribute(node, 'originalColor')
-          liveGraph.forEachNode( val => {
-            val.startsWith(node) ? liveGraph.setNodeAttribute(val, 'color', originalColor) : liveGraph.setNodeAttribute(val, 'color', 'rgb(143, 143, 143, 0.8)')
-            for(let i = 1; i <= node.length; i++) {
-              const parentCode = node[0] !== 'I' ? node.slice(0, i) : node.slice(0, i+1)
-              if('._'.includes(parentCode.slice(-1))) continue
-              liveGraph.setNodeAttribute(parentCode, 'color', originalColor)
+          });
+
+          // Dim all other nodes
+          liveGraph.forEachNode(nod => {
+            if (!highlightedNodes.includes(nod)) {
+              liveGraph.setNodeAttribute(nod, "color", 'rgb(143, 143, 143, 0.7)');
             }
-          })
-          // liveGraph.forEachEdge((edge, attributes, source, target) =>{
-          //   if(source === node.slice(0, node.length-1) || source === node.slice(0, node.length - 2)) {
-          //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'color', originalColor)
-          //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'size', 20)
-          //   } else {
-          //     // liveGraph.setEdgeAttribute(source, target, 'hidden',true)
-          //   }
-          // })
-        },
-        leaveNode: ({node}) => {
-          const liveGraph = sigma.getGraph()
-          let color
-          liveGraph.forEachNode( val => {
-            if(val.includes('.') || val.includes('_')){
-              color = val[0] !== 'I' ? `rgba(0, 100, 0, ${val.length/10})` : `rgba(44, 33, 146,${val.length/10})`
-            } else {
-              // console.log(darkColors);
-              if(val.length === 1){
-                color = `rgba(${darkColors[+val[0]].join(',')})`
-              } else if(val.length === 2 && val[0] === 'I'){
-                color = `rgba(${darkColors[+val[1] + 7].join(',')})`
-              } else {
-                color = val[0] !== 'I' ? `rgba(0, 100, 0, ${1 - val.length/10})` : `rgba(44, 33, 146,${1 - val.length/10})`
+          });
+
+          // Show occupation details if applicable
+          if(node.includes('.') || node.includes('_')){
+              const clickedOccupationId = liveGraph.getNodeAttribute(node, 'id')
+              const clickedOccupationName = liveGraph.getNodeAttribute(node, 'label')
+              const SKILLID = occupationSkills.filter(val => val.OCCUPATIONID === clickedOccupationId).map(val => [val.SKILLID, val.RELATIONTYPE])
+              const skillsRequired = Skills.filter(val => SKILLID.map(el => el[0]).includes(val.ID))
+              const essentialSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type !== 'optional')).map(val => val.PREFERREDLABEL)
+              const optionalSkills = skillsRequired.filter(val => SKILLID.some(([id, type]) => val.ID === id && type === 'optional')).map(val => val.PREFERREDLABEL)
+              if (onShowOccupation) {
+                onShowOccupation(clickedOccupationName, clickedOccupationId, essentialSkills, optionalSkills)
               }
-            }
-            liveGraph.setNodeAttribute(val, 'color', color)
-          })
-        }
+          }
+        },
+        // enterNode: ({node}) => {
+        //   const liveGraph = sigma.getGraph()
+        //   const originalColor = liveGraph.getNodeAttribute(node, 'originalColor')
+        //   liveGraph.forEachNode( val => {
+        //     val.startsWith(node) ? liveGraph.setNodeAttribute(val, 'color', originalColor) : liveGraph.setNodeAttribute(val, 'color', 'rgb(143, 143, 143, 0.8)')
+        //     for(let i = 1; i <= node.length; i++) {
+        //       const parentCode = node[0] !== 'I' ? node.slice(0, i) : node.slice(0, i+1)
+        //       if('._'.includes(parentCode.slice(-1))) continue
+        //       liveGraph.setNodeAttribute(parentCode, 'color', originalColor)
+        //     }
+        //   })
+        //   // liveGraph.forEachEdge((edge, attributes, source, target) =>{
+        //   //   if(source === node.slice(0, node.length-1) || source === node.slice(0, node.length - 2)) {
+        //   //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'color', originalColor)
+        //   //     liveGraph.setEdgeAttribute(node.slice(0,node.length-1), node, 'size', 20)
+        //   //   } else {
+        //   //     // liveGraph.setEdgeAttribute(source, target, 'hidden',true)
+        //   //   }
+        //   // })
+        // },
+        // leaveNode: ({node}) => {
+        //   const liveGraph = sigma.getGraph()
+        //   let color
+        //   liveGraph.forEachNode( val => {
+        //     if(val.includes('.') || val.includes('_')){
+        //       color = val[0] !== 'I' ? `rgba(0, 100, 0, ${val.length/10})` : `rgba(44, 33, 146,${val.length/10})`
+        //     } else {
+        //       // console.log(darkColors);
+        //       if(val.length === 1){
+        //         color = `rgba(${darkColors[+val[0]].join(',')})`
+        //       } else if(val.length === 2 && val[0] === 'I'){
+        //         color = `rgba(${darkColors[+val[1] + 7].join(',')})`
+        //       } else {
+        //         color = val[0] !== 'I' ? `rgba(0, 100, 0, ${1 - val.length/10})` : `rgba(44, 33, 146,${1 - val.length/10})`
+        //       }
+        //     }
+        //     liveGraph.setNodeAttribute(val, 'color', color)
+        //   })
+        // }
     })
     
     const positions = circlepack(graph);
