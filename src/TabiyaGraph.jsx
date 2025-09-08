@@ -170,25 +170,25 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
           //   }
           // })
         },
-        // leaveNode: ({node}) => {
-        //   const liveGraph = sigma.getGraph()
-        //   let color
-        //   liveGraph.forEachNode( val => {
-        //     if(val.includes('.') || val.includes('_')){
-        //       color = val[0] !== 'I' ? `rgba(0, 100, 0, ${val.length/10})` : `rgba(44, 33, 146,${val.length/10})`
-        //     } else {
-        //       // console.log(darkColors);
-        //       if(val.length === 1){
-        //         color = `rgba(${darkColors[+val[0]].join(',')})`
-        //       } else if(val.length === 2 && val[0] === 'I'){
-        //         color = `rgba(${darkColors[+val[1] + 7].join(',')})`
-        //       } else {
-        //         color = val[0] !== 'I' ? `rgba(0, 100, 0, ${1 - val.length/10})` : `rgba(44, 33, 146,${1 - val.length/10})`
-        //       }
-        //     }
-        //     liveGraph.setNodeAttribute(val, 'color', color)
-        //   })
-        // }
+        leaveNode: ({node}) => {
+          const liveGraph = sigma.getGraph()
+          let color
+          liveGraph.forEachNode( val => {
+            if(val.includes('.') || val.includes('_')){
+              color = val[0] !== 'I' ? `rgba(0, 100, 0, ${val.length/10})` : `rgba(44, 33, 146,${val.length/10})`
+            } else {
+              // console.log(darkColors);
+              if(val.length === 1){
+                color = `rgba(${darkColors[+val[0]].join(',')})`
+              } else if(val.length === 2 && val[0] === 'I'){
+                color = `rgba(${darkColors[+val[1] + 7].join(',')})`
+              } else {
+                color = val[0] !== 'I' ? `rgba(0, 100, 0, ${1 - val.length/10})` : `rgba(44, 33, 146,${1 - val.length/10})`
+              }
+            }
+            liveGraph.setNodeAttribute(val, 'color', color)
+          })
+        }
     })
     
     const positions = circlepack(graph);
