@@ -134,9 +134,12 @@ const OccupationDetail = ({
               <p className="mb-2 font-semibold">Fundamental skills for {skillView.skillLabel}</p>
               <div className=''>
                 {skillView.skillsRequiring.length ?(
-                  <div className="flex flex-wrap ">
-                    {skillView.skillsRequiring.map(val => <li className="cursor-pointer flex rounded-xl shadow-md p-2 bg-[rgba(0,0,0,0.05)] m-1  text-[#08294E] transition-all ease-in-out duration-200 font-semibold hover:scale-105">{val.PREFERREDLABEL}</li>)}
-                  </div >
+                  // <div className="flex flex-wrap ">
+                  //   {skillView.skillsRequiring.map(val => <li className="cursor-pointer flex rounded-xl shadow-md p-2 bg-[rgba(0,0,0,0.05)] m-1  text-[#08294E] transition-all ease-in-out duration-200 font-semibold hover:scale-105">{val.PREFERREDLABEL}</li>)}
+                  // </div >
+                  <ul className='list-disc pl-10'>
+                    {skillView.skillsRequiring.map(val => <li className="">{val.PREFERREDLABEL}</li>)}
+                  </ul>
                 ) : <p className='text-gray-500'>No other skills required to achieve {skillView.skillLabel} skill</p>}
               </div>
               <p className="mb-2 font-semibold">Occupations requiring this skill:</p>

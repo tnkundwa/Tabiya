@@ -8,7 +8,7 @@ const  darkColors = ["#1a237e", "#004d40", "#263238", "#4a148c", "#b71c1c", "#6d
 const DescriptionSection = ({ hoverEnabled, setHoverEnabled }) => { // accept as props
   const [isOpen, setIsOpen] = useState(false);
   const [howItWorks, sethowItWorks] = useState(false);
-  const [Legend, setLegend] = useState(false)
+  const [Legend, setLegend] = useState(true)
   const [clusters, setClusters] = useState(false)
   const [selectedView, setSelectedView] = useState([])
   const { setGroupsToView } = useSearchStore();

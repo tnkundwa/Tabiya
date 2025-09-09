@@ -139,25 +139,8 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation, hoverEnabl
         camera.gotoNode(node, { duration: 700 });
         setTimeout(() => camera.zoomIn({duration: 500}), 900);
 
-        // Show descendants logic
-        liveGraph.forEachEdge(edge => liveGraph.setEdgeAttribute(edge, 'hidden', true));
-        const children = [...liveGraph.nodes()].filter(
-          nod => nod.startsWith(node) && nod.length === node.length + (nod.includes('.') || nod.includes('_') ? 2 : 1)
-        );
-        const highlightedNodes = [node, ...children];
-        highlightedNodes.forEach(nod => liveGraph.setNodeAttribute(nod, 'color', `rgba(${darkColors[nod[0] !== 'I' ? +nod[0] : +nod[1]+7].join(',')})`));
-        liveGraph.forEachEdge((edge, attrs, source, target) => {
-          if(highlightedNodes.includes(source) && highlightedNodes.includes(target)){
-            liveGraph.setEdgeAttribute(edge, 'hidden', false);
-          }
-        });
-        liveGraph.forEachNode(nod => {
-          if(!highlightedNodes.includes(nod)){
-            liveGraph.setNodeAttribute(nod, 'color', 'rgba(143,143,143,0.7)');
-          }
-        });
+        highlightNodeAndDescendants(liveGraph, node);
 
-        // Disable hover after click
         if (hover) setHover(false);
 
         // Show occupation details
@@ -196,7 +179,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation, hoverEnabl
     if(query) {
       const liveGraph = sigma.getGraph()
       // camera. gotoNode (query, { duration: 10}) 
-        liveGraph.setNodeAttribute(query, "color", "red")
+        // liveGraph.setNodeAttribute(query, "color", "red")
         // setTimeout (() => {
         //   camera.zoomIn({duration: 5})
         // },900);
@@ -207,7 +190,54 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation, hoverEnabl
 
   }, [hover, eventRegistry, sigma, camera, setQuery]); // <-- hover is here
 
+  useEffect(() => {
+    if (query) {
+      const liveGraph = sigma.getGraph();
+      // Dim all nodes
+      liveGraph.forEachNode(nod => {
+        liveGraph.setNodeAttribute(nod, 'color', 'rgba(143,143,143,0.7)');
+      });
+      // Restore original color for the searched node (keep its color)
+      const originalColor = liveGraph.getNodeAttribute(query, 'originalColor');
+      liveGraph.setNodeAttribute(query, 'color', originalColor);
 
+      // Hide all edges
+      liveGraph.forEachEdge(edge => liveGraph.setEdgeAttribute(edge, 'hidden', true));
+
+      // Disable hover after search
+      setHover(false);
+    }
+  }, [query, sigma]);
+
+  function highlightNodeAndDescendants(liveGraph, node) {
+    // Hide all edges
+    liveGraph.forEachEdge(edge => liveGraph.setEdgeAttribute(edge, 'hidden', true));
+    // Find descendants
+    const children = [...liveGraph.nodes()].filter(
+      nod => nod.startsWith(node) && nod.length === node.length + (nod.includes('.') || nod.includes('_') ? 2 : 1)
+    );
+    const highlightedNodes = [node, ...children];
+    // Highlight nodes
+    highlightedNodes.forEach(nod =>
+      liveGraph.setNodeAttribute(
+        nod,
+        'color',
+        `rgba(${darkColors[nod[0] !== 'I' ? +nod[0] : +nod[1]+7].join(',')})`
+      )
+    );
+    // Show edges between highlighted nodes
+    liveGraph.forEachEdge((edge, attrs, source, target) => {
+      if (highlightedNodes.includes(source) && highlightedNodes.includes(target)) {
+        liveGraph.setEdgeAttribute(edge, 'hidden', false);
+      }
+    });
+    // Dim other nodes
+    liveGraph.forEachNode(nod => {
+      if (!highlightedNodes.includes(nod)) {
+        liveGraph.setNodeAttribute(nod, 'color', 'rgba(143,143,143,0.7)');
+      }
+    });
+  }
 
   return (
     <>
