@@ -7,7 +7,6 @@ export default function ToggleSwitch({ onToggle, initial = false }) {
     setEnabled(newState);
     if (onToggle) onToggle(newState); // 🔑 notify parent
   };
-
   return (
     <div className="top-4 right-4 z-50">
       <div

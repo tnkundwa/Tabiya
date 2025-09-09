@@ -19,6 +19,7 @@ function App (){
   const [optionalSkills, setOptionalSkills] = useState([])
   const [skillView, setSkillView] = useState(null)
   const [occupationsForSkill, setOccupationsForSkill] = useState([])
+  const [hoverEnabled, setHoverEnabled] = useState(true); // <-- add this
 
   const handleShowOccupation = (name, id, description, essential, optional) => {
     setOccupationName(name)
@@ -80,13 +81,13 @@ function App (){
             </div>
             <div className="flex flex-wrap w-screen h-full">
               <div className="overflow-y-scroll bg-[#f5f5f5] px-5 lg:w-1/4 h-120 z-10">
-                <DescriptionSection/>
+                <DescriptionSection hoverEnabled={hoverEnabled} setHoverEnabled={setHoverEnabled} /> {/* pass as props */}
               </div>
               <div className="w-screen lg:w-3/4 h-2/3 lg:h-full">
-                <TabiaGraph  onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} />
+                <TabiaGraph onShowOccupation={handleShowOccupation} onCloseOccupation={handleClose} hoverEnabled={hoverEnabled} setHoverEnabled={setHoverEnabled} />
               </div>
             </div>
     </div>
   )
 }
-export default App  
+export default App

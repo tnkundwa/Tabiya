@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import occupationalGroups from "./dataset/occupation_groups";
 import { useSearchStore } from "./store"
+import ToggleSwitch from "./ToggleSwitch"
 
 const  darkColors = ["#1a237e", "#004d40", "#263238", "#4a148c", "#b71c1c", "#6d4c41", "#37474f", "#880e4f", "#3e2723", "#0d47a1", "#01579b", "#33691e", "#827717", "#c62828", "#1b5e20"];
 
-const DescriptionSection = () => {
+const DescriptionSection = ({ hoverEnabled, setHoverEnabled }) => { // accept as props
   const [isOpen, setIsOpen] = useState(false);
   const [howItWorks, sethowItWorks] = useState(false);
   const [Legend, setLegend] = useState(false)
@@ -107,7 +108,10 @@ const DescriptionSection = () => {
         {/* )} */}
 
       </div>
-
+      {/* <div className="my-6 flex items-center justify-center">
+        <span className="mr-3 font-semibold">Enable Hover</span>
+        <ToggleSwitch initial={hoverEnabled} onToggle={setHoverEnabled} />
+      </div> */}
     </div>
   );
 };
