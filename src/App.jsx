@@ -79,7 +79,7 @@ function App (){
               <Header/>
             </div>
             <div className="flex flex-wrap w-screen h-full">
-              <div className="overflow-y-scroll lg:w-1/4 h-120 z-10">
+              <div className="overflow-y-scroll bg-[#f5f5f5] px-5 lg:w-1/4 h-120 z-10">
                 <DescriptionSection/>
               </div>
               <div className="w-screen lg:w-3/4 h-2/3 lg:h-full">

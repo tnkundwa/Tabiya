@@ -44,7 +44,7 @@ const DescriptionSection = () => {
   return (
     <div className="section text-[#08294E] px-2  ">
       <h2 className='text-lg text-[#08294E] font-bold text-center py-4'>Visualization Guide</h2>
-      <div className={`rounded-2xl px-4 ${!isOpen? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+      <div className={`rounded-2xl my-3 px-4 ${!isOpen? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
         <div onClick={toggleDescription} className="section-header  flex justify-between py-5 cursor-pointer text-sm"> <h1 className='font-bold'>Description</h1> <span className={`transition-all ease-in-out duration-500 ${isOpen? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {isOpen && ( */}
           <div className={`section-content text-sm transition-all ease-in-out duration-500 overflow-hidden  ${isOpen ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `} >
@@ -59,7 +59,7 @@ const DescriptionSection = () => {
 
       </div>
 
-      <div className={`rounded-2xl px-4 ${!howItWorks? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+      <div className={`rounded-2xl my-3 px-4 ${!howItWorks? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
         <div onClick={toggleHowitWorks} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-bold'>How It Works</h1> <span className={`transition-all ease-in-out duration-500 ${howItWorks? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {howItWorks && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${howItWorks ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}  >
@@ -74,7 +74,7 @@ const DescriptionSection = () => {
         {/* )} */}
 
       </div>
-      <div className={`rounded-2xl px-4 ${!Legend? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+      <div className={`rounded-2xl my-3 px-4 ${!Legend? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
         <div onClick={toggleLegend} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-bold'>Legend</h1> <span className={`transition-all ease-in-out duration-500 ${Legend? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {Legend && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${Legend ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}>
@@ -86,7 +86,7 @@ const DescriptionSection = () => {
         {/* )} */}
       </div>
       <h2 className='text-lg font-bold text-[#08294E] text-center py-4'>Filters & Controls</h2>
-      <div className={`rounded-2xl px-4 ${!clusters? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
+      <div className={`rounded-2xl my-3 px-4 ${!clusters? "bg-gradient-to-b from-white  to-[#00FF91]": ""}`}>
         <div onClick={toggleClusters} className="section-header flex justify-between py-5 cursor-pointer text-sm "> <h1 className='font-bold'>Clusters</h1> <span className={`transition-all ease-in-out duration-500 ${clusters? "rotate-180":"rotate-none"}`}>▼</span></div>
         {/* {clusters && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${clusters ? "py-4 " : "opacity-0 max-h-0"} `}>

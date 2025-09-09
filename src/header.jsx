@@ -4,7 +4,7 @@ import Search from './search';
 // #2A746B
 export function Header() {
   return (
-    <header className="border-b px-6 flex justify-between ">
+    <header className="border-b px-6 flex justify-between items-center ">
       <div className="flex items-center gap-4 ">
         <img src="src/assets/tabiya-logo.png" className='w-50 h-20' />
         <div>
