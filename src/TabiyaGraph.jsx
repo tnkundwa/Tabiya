@@ -7,7 +7,7 @@ import occupationGroups from "./dataset/occupation_groups.json";
 import occupations from "./dataset/occupations.json";
 import Skills from "./dataset/skills.json";
 import occupationSkills from "./dataset/occupation_to_skill_relations.json";
-import { useSearchStore } from "./store.jsx";
+import { useSearchStore } from "./store";
 import { MiniMap } from "@react-sigma/minimap";
 
 // Hover toggle component
@@ -104,8 +104,21 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation, hoverEnabl
       graph.setNodeAttribute(node, 'y', positions[node].y);
     });
 
+    // Only show nodes/edges for selected clusters
+    if (groupsToView && groupsToView.length > 0) {
+      graph.forEachNode(node => {
+        let nodeGroup;
+        if (node[0] === "I") {
+          nodeGroup = node.slice(0, 2);
+        } else {
+          nodeGroup = node.slice(0, 1);
+        }
+        graph.setNodeAttribute(node, "hidden", !groupsToView.includes(nodeGroup));
+      });
+    }
+
     loadGraph(graph);
-  }, [loadGraph, query, groupsToView]); // <-- hover removed from deps
+  }, [loadGraph, groupsToView]); // <-- hover removed from deps
 
   // 2. Register events, depends on hover
   useEffect(() => {
