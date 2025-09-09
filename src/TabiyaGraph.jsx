@@ -17,7 +17,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
   const camera = useCamera()
   const loadGraph = useLoadGraph();
   const eventRegistry = useRegisterEvents()
-  const {query, groupsToView} = useSearchStore();
+  const {query,setQuery, groupsToView} = useSearchStore();
   const darkColors = [
     [26, 35, 126], [0, 77, 64], [38, 50, 56], [74, 20, 140], [183, 28, 28], [109, 76, 65], [55, 71, 79],
     [136, 14, 79], [62, 39, 35], [13, 71, 161], [1, 87, 155], [51, 105, 30], [130, 119, 23], [198, 40, 40][27, 94, 32]
@@ -68,23 +68,8 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
       graph.addEdge(item.CODE.slice(0, occSeparator.includes(item.CODE.slice(-2)[0]) ? item.CODE.length-2 : item.CODE.length-1), item.CODE, {color: item.CODE[0] !== 'I' ? `rgba(${darkColors[+item.CODE[0]].join(',')})` : `rgba(${darkColors[+item.CODE[1] + 7].join(',')})`})
     }
     graph.forEachEdge((edge) => graph.setEdgeAttribute(edge, 'hidden', true))
-  if(query){
-    // console.log(query);
-    
-    camera.gotoNode(query, { duration: 1000 });
-        graph.setNodeAttribute(query, "color", "red")
-        setTimeout(() => {
-          camera.zoomIn({duration: 500})
-        }, 900);
-        if(query.length > 2)
-        setTimeout(() => {
-          camera.zoomIn({duration: 500})
-        }, 900);
-        setTimeout(() => {
-          camera.zoomIn({duration: 500})
-        }, 1700);
-  }
-//   console.log(groupsToView)
+  
+  console.log(query)
   if(groupsToView.length >0){
     let nodes = graph.nodes()
     let passed = []
@@ -96,6 +81,11 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
     eventRegistry({
         clickNode: ({node}) => {
           const liveGraph = sigma.getGraph();
+          camera.gotoNode(node, {duration: 700})
+          setTimeout(() => {
+            camera.zoomIn({duration: 500})
+          }, 900)
+          setQuery('')
 
           // Hide all edges
           liveGraph.forEachEdge((edge) => {
@@ -190,6 +180,20 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
           })
         }
     })
+
+    // The Search Logic
+    if(query){
+    
+    camera.gotoNode(query, { duration: 1000 });
+        graph.setNodeAttribute(query, "color", "red")
+        setTimeout(() => {
+          camera.zoomIn({duration: 500})
+        }, 900);
+        setTimeout(() => {
+          camera.zoomIn({duration: 500})
+          // setQuery('')
+        }, 1700);
+  }
     
     const positions = circlepack(graph);
     graph.forEachNode((node) => {
@@ -197,7 +201,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation }) => {
         graph.setNodeAttribute(node, "y", positions[node].y);
     });
     loadGraph(graph);
-  }, [loadGraph, onShowOccupation, onCloseOccupation, query, groupsToView]);
+  }, [loadGraph, onShowOccupation, onCloseOccupation,query, groupsToView]);
   
   return null;
 };
@@ -208,7 +212,7 @@ export const TabiaGraph = ({ onShowOccupation, onCloseOccupation }) => {
       settings={{
         renderLabels: false,
         maxCameraRatio: 1.5,
-        minCameraRatio: 0.05
+        minCameraRatio: 0.1
       }} 
       style={{backgroundColor: 'whitesmoke'}}>
       <GraphComponent onShowOccupation={onShowOccupation} onCloseOccupation={onCloseOccupation} />
