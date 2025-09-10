@@ -95,7 +95,7 @@ const DescriptionSection = ({ hoverEnabled, setHoverEnabled }) => { // accept as
               <h2 className='my-4 font-bold text'>Select What to See on the Graph </h2>
               <form className="">
                 {allGroups.map(a => {
-                  return (<label className="cursor-pointer hover:scale-106 transition-all duration-600 ease-in-out mb-3 block shadow-md py-1 rounded-xl w-60 font-semibold flex items-center">
+                  return (<label className="cursor-pointer hover:scale-106 transition-all duration-600 ease-in-out mb-3 shadow-md py-1 rounded-xl w-60 font-semibold flex items-center">
                     <input type="checkbox" name={a.CODE} value={a.PREFERREDLABEL} style={{backgroundColor: !isNaN(a.CODE)? darkColors[a.CODE]: darkColors[+a.CODE[1]+ 7]}} onChange={checkClick} className={`transition-all ease-in-out duration-500 appearance-none cursor-pointer border text-white font-semibold p-2 rounded-full checked:after:text-sm checked:px-1 checked:py-0 mx-2 checked:after:content-["✓"]  `}/>
                     {` ${a.PREFERREDLABEL}`}
                   </label>)

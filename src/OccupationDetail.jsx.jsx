@@ -124,9 +124,9 @@ const OccupationDetail = ({
           </button>
         </div>
         {!skillView && (<div className='flex bg-gray-200 rounded-xl justify-center  '>
-          <button onClick={handleViewDemand} className={`cursor-pointer py-2 px-[0.94rem] ${demand?"bg-green-400": "bg-gray-200"} transition-all ease-in-out duration-500 rounded-xl`}>Market Demand</button>
-          <button onClick={handleViewEssential} className={`cursor-pointer py-2 px-[0.94rem] ${essential?"bg-green-400": "bg-gray-200"} transition-all ease-in-out duration-500 rounded-xl `}>Essential Skills</button>
-          <button onClick={handleViewOptional} className={`cursor-pointer py-2 px-[0.94rem] ${optional?"bg-green-400": "bg-gray-200"} transition-all ease-in-out duration-500 rounded-xl`}>Optional Skills</button>
+          <button onClick={handleViewDemand} className={`cursor-pointer py-2 text-sm px-[0.8rem] ${demand?"bg-green-400": "bg-gray-200"} transition-all ease-in-out duration-500 rounded-xl`}>Market Demand</button>
+          <button onClick={handleViewEssential} className={`cursor-pointer py-2 text-sm px-[0.8rem] ${essential?"bg-green-400": "bg-gray-200"} transition-all ease-in-out duration-500 rounded-xl `}>Essential Skills ({essentialSkills.length})</button>
+          <button onClick={handleViewOptional} className={`cursor-pointer py-2 text-sm px-[0.8rem] ${optional?"bg-green-400": "bg-gray-200"} transition-all ease-in-out duration-500 rounded-xl`}>Optional Skills ({optionalSkills.length})</button>
         </div>)}
         <div className="p-4 text-left flex-1">
           {skillView ? (
