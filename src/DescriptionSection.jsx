@@ -80,8 +80,8 @@ const DescriptionSection = ({ hoverEnabled, setHoverEnabled }) => { // accept as
         {/* {Legend && ( */}
           <div className={`section-content text-sm overflow-hidden transition-all ease-in-out duration-500  ${Legend ? "py-4 max-h-[300px]" : "opacity-0 max-h-0"} `}>
             <ul className='p-2'>
-              <li> <div className='rounded-xl inline-block w-8 h-4 bg-green-500'></div> Seen economy</li>
-              <li> <div className='rounded-xl inline-block w-8 h-4 bg-purple-500'></div> Unseen economy</li>
+              <li className='font-medium'> <div className='rounded-xl inline-block w-8 h-4 bg-green-500'></div> Formal Occupation</li>
+              <li className='font-medium'> <div className='rounded-xl inline-block w-8 h-4 bg-purple-500'></div> Informal Occupation</li>
             </ul>
           </div>
         {/* )} */}
