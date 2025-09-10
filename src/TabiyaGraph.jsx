@@ -241,7 +241,7 @@ export const GraphComponent = ({ onShowOccupation, onCloseOccupation, hoverEnabl
 
   return (
     <>
-      <button className="absolute top-5 left-5 py-2 px-5 shadow rounded-lg bg-[rgba(0,0,0,0.2)]" onClick={handleResetView}>
+      <button className="absolute top-5 left-5 py-2 px-5 shadow rounded-lg bg-[rgba(0,0,0,0.2)] cursor-pointer hover:bg-[rgba(0,0,0,0.3)]" onClick={handleResetView}>
         Reset
       </button>
 
